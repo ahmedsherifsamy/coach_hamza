@@ -65,13 +65,31 @@ if not SECRET_KEY:
         )
 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
-if DEBUG and not ALLOWED_HOSTS:
-    ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+if DEBUG:
+    ALLOWED_HOSTS = list(
+        dict.fromkeys(
+            [
+                *ALLOWED_HOSTS,
+                "localhost",
+                "127.0.0.1",
+                "countless-exonerate-sprawl.ngrok-free.dev",
+            ]
+        )
+    )
 elif not ALLOWED_HOSTS:
     raise ImproperlyConfigured(
         "Set ALLOWED_HOSTS to a comma-separated list when DEBUG is False."
     )
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+if DEBUG:
+    CSRF_TRUSTED_ORIGINS = list(
+        dict.fromkeys(
+            [
+                *CSRF_TRUSTED_ORIGINS,
+                "https://countless-exonerate-sprawl.ngrok-free.dev",
+            ]
+        )
+    )
 
 ADMIN_URL = os.environ.get("ADMIN_URL", "admin/").strip().strip("/")
 ADMIN_URL = f"{ADMIN_URL}/" if ADMIN_URL else "admin/"
